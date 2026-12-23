@@ -7,11 +7,11 @@
 }
 
 @layer base {
-  html {
+  html, body {
     font-family: var(--font-sans);
     color: #17211E;
     background-color: #F6F8F7;
-    scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
@@ -21,6 +21,23 @@
 
   button, a, input, select, textarea {
     outline-color: #1E6B52;
+    box-sizing: border-box;
+  }
+
+  input[type="date"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input[type="date"]::-webkit-date-and-time-value {
+    text-align: left;
   }
 }
 

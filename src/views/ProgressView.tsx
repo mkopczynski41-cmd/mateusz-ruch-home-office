@@ -166,9 +166,9 @@ export function ProgressView({
   );
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 min-w-0 max-w-full">
       {/* Nagłówek */}
-      <section className="flex flex-col gap-3 sm:flex-row sm:items-end justify-between border-b border-[#E3E7E5] pb-6">
+      <section className="flex flex-col gap-3 sm:flex-row sm:items-end justify-between border-b border-[#E3E7E5] pb-6 min-w-0">
         <div className="space-y-1.5">
           <p className="text-sm text-[#54635E]">
             Waga raz w tygodniu · Seria dni · Aktywność · Zapis w localStorage
@@ -201,11 +201,11 @@ export function ProgressView({
       </section>
 
       {/* Formularze ręcznego wpisywania: Waga + Kroki / Woda / Sen */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 min-w-0">
         {/* Formularz wagi */}
         <form
           onSubmit={handleWeightSubmit}
-          className="lg:col-span-5 bg-white border border-[#E3E7E5] rounded-2xl p-6 space-y-4"
+          className="lg:col-span-5 min-w-0 max-w-full bg-white border border-[#E3E7E5] rounded-2xl p-4 sm:p-6 space-y-4"
         >
           <div>
             <h3 className="text-lg font-semibold text-[#17211E]">
@@ -216,18 +216,20 @@ export function ProgressView({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label className="block space-y-1.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
+            <label className="flex flex-col gap-1.5 w-full min-w-0 max-w-full">
               <span className="text-xs font-medium text-[#4C5B56]">Data</span>
-              <input
-                type="date"
-                value={weightDate}
-                onChange={(e) => setWeightDate(e.target.value)}
-                className="w-full min-h-[46px] px-3 rounded-xl border border-[#D4DCD8] bg-[#FAFBFB] text-sm font-mono text-[#17211E]"
-              />
+              <div className="flex w-full min-w-0 max-w-full">
+                <input
+                  type="date"
+                  value={weightDate}
+                  onChange={(e) => setWeightDate(e.target.value)}
+                  className="flex-1 w-full min-w-0 max-w-full box-border appearance-none min-h-[46px] px-3 py-2 rounded-xl border border-[#D4DCD8] bg-[#FAFBFB] text-sm tabular-nums text-[#17211E]"
+                />
+              </div>
             </label>
 
-            <label className="block space-y-1.5">
+            <label className="flex flex-col gap-1.5 w-full min-w-0 max-w-full">
               <span className="text-xs font-medium text-[#4C5B56]">
                 Waga (kg)
               </span>
@@ -241,12 +243,12 @@ export function ProgressView({
                 placeholder="np. 88.4"
                 value={weightKg}
                 onChange={(e) => setWeightKg(e.target.value)}
-                className="w-full min-h-[46px] px-3.5 rounded-xl border border-[#D4DCD8] bg-[#FAFBFB] text-sm font-mono tabular-nums text-[#17211E]"
+                className="block w-full min-w-0 max-w-full box-border min-h-[46px] px-3.5 py-2 rounded-xl border border-[#D4DCD8] bg-[#FAFBFB] text-sm font-mono tabular-nums text-[#17211E]"
               />
             </label>
           </div>
 
-          <label className="block space-y-1.5">
+          <label className="flex flex-col gap-1.5 w-full min-w-0 max-w-full">
             <span className="text-xs font-medium text-[#4C5B56]">
               Krótka notatka (opcjonalnie)
             </span>
@@ -255,7 +257,7 @@ export function ProgressView({
               placeholder="np. po tygodniu regularnych przerw"
               value={weightNote}
               onChange={(e) => setWeightNote(e.target.value)}
-              className="w-full min-h-[46px] px-3.5 rounded-xl border border-[#D4DCD8] bg-[#FAFBFB] text-sm text-[#17211E]"
+              className="block w-full min-w-0 max-w-full box-border min-h-[46px] px-3.5 py-2 rounded-xl border border-[#D4DCD8] bg-[#FAFBFB] text-sm text-[#17211E]"
             />
           </label>
 
@@ -277,7 +279,7 @@ export function ProgressView({
         {/* Formularz: kroki, woda, sen */}
         <form
           onSubmit={handleDailySubmit}
-          className="lg:col-span-7 bg-white border border-[#E3E7E5] rounded-2xl p-6 space-y-4"
+          className="lg:col-span-7 min-w-0 max-w-full bg-white border border-[#E3E7E5] rounded-2xl p-4 sm:p-6 space-y-4"
         >
           <div>
             <h3 className="text-lg font-semibold text-[#17211E]">
@@ -288,18 +290,20 @@ export function ProgressView({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <label className="block space-y-1.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
+            <label className="flex flex-col gap-1.5 w-full min-w-0 max-w-full">
               <span className="text-xs font-medium text-[#4C5B56]">Data</span>
-              <input
-                type="date"
-                value={logDate}
-                onChange={(e) => setLogDate(e.target.value)}
-                className="w-full min-h-[46px] px-3 rounded-xl border border-[#D4DCD8] bg-[#FAFBFB] text-sm font-mono text-[#17211E]"
-              />
+              <div className="flex w-full min-w-0 max-w-full">
+                <input
+                  type="date"
+                  value={logDate}
+                  onChange={(e) => setLogDate(e.target.value)}
+                  className="flex-1 w-full min-w-0 max-w-full box-border appearance-none min-h-[46px] px-3 py-2 rounded-xl border border-[#D4DCD8] bg-[#FAFBFB] text-sm tabular-nums text-[#17211E]"
+                />
+              </div>
             </label>
 
-            <label className="block space-y-1.5">
+            <label className="flex flex-col gap-1.5 w-full min-w-0 max-w-full">
               <span className="text-xs font-medium text-[#4C5B56]">
                 Kroki (liczba)
               </span>
@@ -312,11 +316,11 @@ export function ProgressView({
                 placeholder="np. 7200"
                 value={stepsVal}
                 onChange={(e) => setStepsVal(e.target.value)}
-                className="w-full min-h-[46px] px-3.5 rounded-xl border border-[#D4DCD8] bg-[#FAFBFB] text-sm font-mono tabular-nums text-[#17211E]"
+                className="block w-full min-w-0 max-w-full box-border min-h-[46px] px-3.5 py-2 rounded-xl border border-[#D4DCD8] bg-[#FAFBFB] text-sm font-mono tabular-nums text-[#17211E]"
               />
             </label>
 
-            <label className="block space-y-1.5">
+            <label className="flex flex-col gap-1.5 w-full min-w-0 max-w-full">
               <span className="text-xs font-medium text-[#4C5B56]">
                 Woda (szklanki)
               </span>
@@ -329,11 +333,11 @@ export function ProgressView({
                 placeholder="np. 8"
                 value={waterVal}
                 onChange={(e) => setWaterVal(e.target.value)}
-                className="w-full min-h-[46px] px-3.5 rounded-xl border border-[#D4DCD8] bg-[#FAFBFB] text-sm font-mono tabular-nums text-[#17211E]"
+                className="block w-full min-w-0 max-w-full box-border min-h-[46px] px-3.5 py-2 rounded-xl border border-[#D4DCD8] bg-[#FAFBFB] text-sm font-mono tabular-nums text-[#17211E]"
               />
             </label>
 
-            <label className="block space-y-1.5">
+            <label className="flex flex-col gap-1.5 w-full min-w-0 max-w-full">
               <span className="text-xs font-medium text-[#4C5B56]">
                 Sen (godziny)
               </span>
@@ -346,7 +350,7 @@ export function ProgressView({
                 placeholder="np. 7.5"
                 value={sleepVal}
                 onChange={(e) => setSleepVal(e.target.value)}
-                className="w-full min-h-[46px] px-3.5 rounded-xl border border-[#D4DCD8] bg-[#FAFBFB] text-sm font-mono tabular-nums text-[#17211E]"
+                className="block w-full min-w-0 max-w-full box-border min-h-[46px] px-3.5 py-2 rounded-xl border border-[#D4DCD8] bg-[#FAFBFB] text-sm font-mono tabular-nums text-[#17211E]"
               />
             </label>
           </div>
@@ -368,9 +372,9 @@ export function ProgressView({
       </section>
 
       {/* Wykresy: Trend wagi + Kroki z ostatnich 7 dni */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 min-w-0">
         {/* Wykres wagi */}
-        <div className="lg:col-span-7 bg-white border border-[#E3E7E5] rounded-2xl p-6 space-y-4">
+        <div className="lg:col-span-7 min-w-0 max-w-full bg-white border border-[#E3E7E5] rounded-2xl p-4 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-base font-semibold text-[#17211E]">
@@ -402,10 +406,10 @@ export function ProgressView({
               </p>
             </div>
           ) : (
-            <div className="w-full overflow-x-auto">
+            <div className="w-full max-w-full overflow-x-auto">
               <svg
                 viewBox={`0 0 ${chartW} ${chartH}`}
-                className="w-full h-auto min-w-[340px]"
+                className="w-full h-auto block"
                 role="img"
                 aria-label="Wykres historii wagi Mateusza"
               >
@@ -482,7 +486,7 @@ export function ProgressView({
         </div>
 
         {/* Aktywność z ostatnich 7 dni (kroki) */}
-        <div className="lg:col-span-5 bg-white border border-[#E3E7E5] rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <div className="lg:col-span-5 min-w-0 max-w-full bg-white border border-[#E3E7E5] rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-4">
           <div>
             <h3 className="text-base font-semibold text-[#17211E]">
               Kroki w ostatnich 7 dniach
@@ -530,9 +534,9 @@ export function ProgressView({
       </section>
 
       {/* Listy historii: Waga + Dziennik aktywności */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 min-w-0">
         {/* Historia pomiarów wagi */}
-        <div className="lg:col-span-5 bg-white border border-[#E3E7E5] rounded-2xl p-6 space-y-4">
+        <div className="lg:col-span-5 min-w-0 max-w-full bg-white border border-[#E3E7E5] rounded-2xl p-4 sm:p-6 space-y-4">
           <h3 className="text-base font-semibold text-[#17211E]">
             Historia pomiarów wagi
           </h3>
@@ -548,8 +552,8 @@ export function ProgressView({
                   key={entry.id}
                   className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3"
                 >
-                  <div>
-                    <div className="flex items-center gap-2">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                       <span className="text-sm font-mono tabular-nums font-semibold text-[#17211E]">
                         {entry.weightKg} kg
                       </span>
@@ -558,7 +562,7 @@ export function ProgressView({
                       </span>
                     </div>
                     {entry.note && (
-                      <p className="text-xs text-[#54635E] mt-0.5">
+                      <p className="text-xs text-[#54635E] mt-0.5 break-words">
                         {entry.note}
                       </p>
                     )}
@@ -567,7 +571,7 @@ export function ProgressView({
                     type="button"
                     onClick={() => onDeleteWeight(entry.id)}
                     aria-label={`Usuń pomiar z dnia ${entry.date}`}
-                    className="min-h-[40px] min-w-[40px] rounded-lg text-[#6C7B76] hover:text-[#DC2626] hover:bg-[#FEF2F2] flex items-center justify-center transition-colors cursor-pointer"
+                    className="min-h-[40px] min-w-[40px] shrink-0 rounded-lg text-[#6C7B76] hover:text-[#DC2626] hover:bg-[#FEF2F2] flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -578,7 +582,7 @@ export function ProgressView({
         </div>
 
         {/* Historia dziennej aktywności */}
-        <div className="lg:col-span-7 bg-white border border-[#E3E7E5] rounded-2xl p-6 space-y-4">
+        <div className="lg:col-span-7 min-w-0 max-w-full bg-white border border-[#E3E7E5] rounded-2xl p-4 sm:p-6 space-y-4">
           <h3 className="text-base font-semibold text-[#17211E]">
             Historia dziennej aktywności
           </h3>
@@ -589,43 +593,59 @@ export function ProgressView({
               pojawi się w tej tabeli.
             </p>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm">
+            <div className="w-full max-w-full overflow-x-auto">
+              <table className="w-full text-left border-collapse text-[11px] sm:text-sm">
                 <thead>
-                  <tr className="border-b border-[#E3E7E5] text-xs text-[#54635E]">
-                    <th className="py-2 pr-3 font-medium">Data</th>
-                    <th className="py-2 px-3 font-medium text-right">Kroki</th>
-                    <th className="py-2 px-3 font-medium text-right">Woda</th>
-                    <th className="py-2 px-3 font-medium text-right">Sen</th>
-                    <th className="py-2 px-3 font-medium text-right">Przerwy</th>
-                    <th className="py-2 pl-3 font-medium text-right">Trening</th>
+                  <tr className="border-b border-[#E3E7E5] text-[10px] sm:text-xs text-[#54635E]">
+                    <th className="py-2 pr-1 sm:pr-3 font-medium whitespace-nowrap">
+                      Data
+                    </th>
+                    <th className="py-2 px-1 sm:px-3 font-medium text-right whitespace-nowrap">
+                      Kroki
+                    </th>
+                    <th className="py-2 px-1 sm:px-3 font-medium text-right whitespace-nowrap">
+                      Woda
+                    </th>
+                    <th className="py-2 px-1 sm:px-3 font-medium text-right whitespace-nowrap">
+                      Sen
+                    </th>
+                    <th className="py-2 px-1 sm:px-3 font-medium text-right whitespace-nowrap">
+                      <span className="sm:hidden">Przer.</span>
+                      <span className="hidden sm:inline">Przerwy</span>
+                    </th>
+                    <th className="py-2 pl-1 sm:pl-3 font-medium text-right whitespace-nowrap">
+                      Trening
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#EFF2F0] font-mono tabular-nums">
                   {allLoggedDays.slice(0, 14).map((day) => (
                     <tr key={day.date} className="hover:bg-[#FAFBFB]">
-                      <td className="py-2.5 pr-3 text-[#17211E] whitespace-nowrap">
-                        {day.date}
+                      <td className="py-2.5 pr-1 sm:pr-3 text-[#17211E] whitespace-nowrap">
+                        <span className="sm:hidden">
+                          {formatShortPolishDate(day.date)}
+                        </span>
+                        <span className="hidden sm:inline">{day.date}</span>
                       </td>
-                      <td className="py-2.5 px-3 text-right text-[#17211E]">
+                      <td className="py-2.5 px-1 sm:px-3 text-right text-[#17211E] whitespace-nowrap">
                         {day.steps.toLocaleString("pl-PL")}
                       </td>
-                      <td className="py-2.5 px-3 text-right text-[#0284C7]">
+                      <td className="py-2.5 px-1 sm:px-3 text-right text-[#0284C7] whitespace-nowrap">
                         {day.waterGlasses}/{goals.waterGlasses}
                       </td>
-                      <td className="py-2.5 px-3 text-right text-[#4C5B56]">
+                      <td className="py-2.5 px-1 sm:px-3 text-right text-[#4C5B56] whitespace-nowrap">
                         {day.sleepHours !== null ? `${day.sleepHours}h` : "—"}
                       </td>
-                      <td className="py-2.5 px-3 text-right text-[#17211E]">
+                      <td className="py-2.5 px-1 sm:px-3 text-right text-[#17211E] whitespace-nowrap">
                         {day.breaksCount}
                       </td>
-                      <td className="py-2.5 pl-3 text-right font-sans text-xs">
+                      <td className="py-2.5 pl-1 sm:pl-3 text-right font-sans text-[11px] sm:text-xs whitespace-nowrap">
                         {day.workoutCompleted ? (
                           <span className="text-[#16A34A] font-medium">
-                            Wykonany
+                            Tak
                           </span>
                         ) : day.workoutExerciseIdsDone.length > 0 ? (
-                          <span className="text-[#B45309]">Częściowy</span>
+                          <span className="text-[#B45309]">Część</span>
                         ) : (
                           <span className="text-[#7A8984]">—</span>
                         )}
@@ -640,12 +660,12 @@ export function ProgressView({
       </section>
 
       {/* Ustawienia celów */}
-      <section className="bg-[#EEF3F0] border border-[#DCE5DF] rounded-2xl p-6">
+      <section className="bg-[#EEF3F0] border border-[#DCE5DF] rounded-2xl p-4 sm:p-6 min-w-0 max-w-full">
         <form
           onSubmit={handleGoalsSubmit}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end min-w-0"
         >
-          <label className="block space-y-1.5">
+          <label className="flex flex-col gap-1.5 w-full min-w-0 max-w-full">
             <span className="text-xs font-medium text-[#3B4B46]">
               Cel wagi (kg)
             </span>
@@ -656,10 +676,10 @@ export function ProgressView({
               max={200}
               value={targetWeightInput}
               onChange={(e) => setTargetWeightInput(e.target.value)}
-              className="w-full min-h-[44px] px-3.5 rounded-xl border border-[#CDD8D2] bg-white text-sm font-mono tabular-nums"
+              className="block w-full min-w-0 max-w-full box-border min-h-[44px] px-3.5 rounded-xl border border-[#CDD8D2] bg-white text-sm font-mono tabular-nums"
             />
           </label>
-          <label className="block space-y-1.5">
+          <label className="flex flex-col gap-1.5 w-full min-w-0 max-w-full">
             <span className="text-xs font-medium text-[#3B4B46]">
               Cel kroków dziennie
             </span>
@@ -670,10 +690,10 @@ export function ProgressView({
               max={30000}
               value={targetStepsInput}
               onChange={(e) => setTargetStepsInput(e.target.value)}
-              className="w-full min-h-[44px] px-3.5 rounded-xl border border-[#CDD8D2] bg-white text-sm font-mono tabular-nums"
+              className="block w-full min-w-0 max-w-full box-border min-h-[44px] px-3.5 rounded-xl border border-[#CDD8D2] bg-white text-sm font-mono tabular-nums"
             />
           </label>
-          <label className="block space-y-1.5">
+          <label className="flex flex-col gap-1.5 w-full min-w-0 max-w-full">
             <span className="text-xs font-medium text-[#3B4B46]">
               Cel wody (szklanki)
             </span>
@@ -684,7 +704,7 @@ export function ProgressView({
               max={20}
               value={targetWaterInput}
               onChange={(e) => setTargetWaterInput(e.target.value)}
-              className="w-full min-h-[44px] px-3.5 rounded-xl border border-[#CDD8D2] bg-white text-sm font-mono tabular-nums"
+              className="block w-full min-w-0 max-w-full box-border min-h-[44px] px-3.5 rounded-xl border border-[#CDD8D2] bg-white text-sm font-mono tabular-nums"
             />
           </label>
           <button

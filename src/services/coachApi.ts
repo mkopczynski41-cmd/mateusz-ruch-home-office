@@ -61,24 +61,14 @@ export async function sendCoachMessage(
     }
 
     const fallback = generateOfflineCoachReply(message, context);
-    const notice =
-      data.reason === "MISSING_API_KEY"
-        ? "Tryb offline: brak klucza GEMINI_API_KEY. Odpowiedź z wbudowanej bazy trenera."
-        : data.error
-          ? `Tryb offline (błąd połączenia z Gemini API). Odpowiedź z wbudowanej bazy.`
-          : "Tryb offline: odpowiedź z wbudowanej bazy trenera.";
-
     return {
       reply: fallback,
       source: "offline",
-      notice,
     };
   } catch {
     return {
       reply: generateOfflineCoachReply(message, context),
       source: "offline",
-      notice:
-        "Tryb offline: brak połączenia z serwerem Gemini API. Odpowiedź z wbudowanej bazy trenera.",
     };
   }
 }
@@ -131,9 +121,7 @@ export async function requestMealPlan(params: {
     return {
       plan: offlinePlan,
       notice:
-        data.reason === "MISSING_API_KEY"
-          ? "Tryb offline (brak klucza GEMINI_API_KEY) — użyto wbudowanego generatora jadłospisów."
-          : "Tryb offline — użyto wbudowanego generatora jadłospisów.",
+        "Ułożono jadłospis w trybie podstawowym i zapisano lokalnie w przeglądarce.",
     };
   } catch {
     return {
@@ -142,7 +130,8 @@ export async function requestMealPlan(params: {
         calories: params.calories,
         preference: params.preference,
       }),
-      notice: "Tryb offline — użyto wbudowanego generatora jadłospisów.",
+      notice:
+        "Ułożono jadłospis w trybie podstawowym i zapisano lokalnie w przeglądarce.",
     };
   }
 }

@@ -62,7 +62,7 @@ export function MicrobreaksView({
   function handleSelectRoutine(id: string) {
     setSelectedId(id);
     const next = MICROBREAK_ROUTINES.find((r) => r.id === id);
-    if (next && !activeBreakRunning) {
+    if (next) {
       onResetActiveBreak(next.durationSec);
     }
   }
@@ -247,10 +247,7 @@ export function MicrobreaksView({
               onClick={() => {
                 if (activeBreakRunning) {
                   onToggleActiveBreak();
-                } else if (
-                  activeBreakSecondsLeft === 0 ||
-                  activeBreakSecondsLeft !== selectedRoutine.durationSec
-                ) {
+                } else if (activeBreakSecondsLeft <= 0) {
                   onStartActiveBreak(selectedRoutine.durationSec);
                 } else {
                   onToggleActiveBreak();

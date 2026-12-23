@@ -3,12 +3,14 @@ import { playGentleChime } from "../utils/sound";
 
 export interface UseTimersParams {
   breakIntervalMin: 45 | 60;
+  initialActiveBreakSec: number;
   soundEnabled: boolean;
   onEyeRestCompleted: () => void;
 }
 
 export function useTimers({
   breakIntervalMin,
+  initialActiveBreakSec,
   soundEnabled,
   onEyeRestCompleted,
 }: UseTimersParams) {
@@ -18,7 +20,9 @@ export function useTimers({
   const [breakDue, setBreakDue] = useState(false);
 
   // 2) Timer aktywnej mikroprzerwy (2–5 min)
-  const [activeBreakSecondsLeft, setActiveBreakSecondsLeft] = useState(180);
+  const [activeBreakSecondsLeft, setActiveBreakSecondsLeft] = useState(
+    initialActiveBreakSec
+  );
   const [activeBreakRunning, setActiveBreakRunning] = useState(false);
   const [activeBreakFinished, setActiveBreakFinished] = useState(false);
 

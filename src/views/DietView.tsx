@@ -11,6 +11,7 @@ import type { GeneratedMealPlan } from "../types";
 import {
   DEFAULT_WEEKLY_MEAL_PLAN,
   DIET_RULES,
+  getPolishDayIndex,
 } from "../data/wellnessData";
 import { requestMealPlan } from "../services/coachApi";
 
@@ -36,7 +37,9 @@ export function DietView({
   const [subTab, setSubTab] = useState<
     "jadlospis" | "zakupy" | "zamienniki" | "zasady"
   >("jadlospis");
-  const [selectedDayIdx, setSelectedDayIdx] = useState(0);
+  const [selectedDayIdx, setSelectedDayIdx] = useState(() =>
+    getPolishDayIndex()
+  );
 
   // Parametry generatora AI / offline
   const [scope, setScope] = useState<"day" | "week">("week");
@@ -73,13 +76,13 @@ export function DietView({
         notes,
       });
       onSaveMealPlan(result.plan);
-      setSelectedDayIdx(0);
+      setSelectedDayIdx(result.plan.days.length > 1 ? getPolishDayIndex() : 0);
       setSubTab("jadlospis");
       if (result.notice) {
         setStatusNotice(result.notice);
       } else {
         setStatusNotice(
-          "Wygenerowano nowy jadłospis przez Trenera AI (Gemini) i zapisano lokalnie."
+          "Wygenerowano nowy jadłospis przez Trenera AI i zapisano lokalnie."
         );
       }
     } finally {
@@ -100,8 +103,7 @@ export function DietView({
           </h2>
           <p className="text-sm sm:text-base text-[#4C5B56] max-w-2xl">
             Przykładowy jadłospis na dzień i cały tydzień, szybkie zamienniki
-            produktów oraz generator planu przez Trenera AI (z pełnym działaniem
-            offline).
+            produktów oraz generator planu z listą zakupów.
           </p>
         </div>
 
@@ -137,7 +139,7 @@ export function DietView({
         </div>
       </section>
 
-      {/* Generator jadłospisu (Trener AI / Offline) */}
+      {/* Generator jadłospisu */}
       <section className="bg-[#EEF3F0] border border-[#DCE5DF] rounded-2xl p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -146,16 +148,16 @@ export function DietView({
             </h3>
             <p className="text-sm text-[#4C5B56]">
               {coachOnline === true
-                ? "Tryb online (Gemini API) aktywny — ułoży spersonalizowany jadłospis, listę zakupów i zamienniki."
-                : "Tryb offline aktywny (brak klucza GEMINI_API_KEY) — generator użyje wbudowanej bazy prostych jadłospisów."}
+                ? "Tryb rozszerzony AI — układa spersonalizowany jadłospis, listę zakupów i zamienniki."
+                : "Tryb podstawowy — układa jadłospis, listę zakupów i zamienniki z wbudowanej bazy prostych posiłków."}
             </p>
           </div>
           <span className="text-xs font-medium text-[#4C5B56] shrink-0">
             Źródło aktualnego planu:{" "}
             <strong className="text-[#17211E]">
               {activePlan.source === "online"
-                ? "Trener AI (Gemini)"
-                : "Wbudowany offline"}
+                ? "Trener AI"
+                : "Tryb podstawowy"}
             </strong>
           </span>
         </div>
@@ -281,7 +283,7 @@ export function DietView({
                 type="button"
                 onClick={() => {
                   onSaveMealPlan(DEFAULT_WEEKLY_MEAL_PLAN);
-                  setSelectedDayIdx(0);
+                  setSelectedDayIdx(getPolishDayIndex());
                   setStatusNotice("Przywrócono domyślny jadłospis tygodniowy.");
                 }}
                 className="min-h-[40px] px-3.5 py-2 rounded-xl border border-[#D8DFDC] bg-white hover:bg-[#F3F6F4] text-xs font-medium text-[#4C5B56] flex items-center gap-1.5 self-start cursor-pointer"

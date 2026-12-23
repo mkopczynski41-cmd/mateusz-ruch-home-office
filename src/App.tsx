@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Activity,
   Bot,
@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import type { NavTab } from "./types";
+import { MICROBREAK_ROUTINES } from "./data/wellnessData";
 import { useWellnessStore } from "./hooks/useWellnessStore";
 import { formatMmSs, useTimers } from "./hooks/useTimers";
 import { fetchCoachStatus } from "./services/coachApi";
@@ -56,18 +57,62 @@ const NAV_ITEMS: {
   { id: "trener", label: "Trener AI", shortLabel: "Trener", icon: Bot },
 ];
 
+const VALID_TABS: ReadonlySet<NavTab> = new Set(
+  NAV_ITEMS.map((item) => item.id)
+);
+
+function getTabFromHash(rawHash: string): NavTab {
+  const cleaned = rawHash.replace(/^#/, "").trim().toLowerCase() as NavTab;
+  return VALID_TABS.has(cleaned) ? cleaned : "dzis";
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState<NavTab>("dzis");
+  const [activeTab, setActiveTab] = useState<NavTab>(() =>
+    typeof window !== "undefined" ? getTabFromHash(window.location.hash) : "dzis"
+  );
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [coachOnline, setCoachOnline] = useState<boolean | null>(null);
+  const mainRef = useRef<HTMLElement | null>(null);
 
   const store = useWellnessStore();
 
   const timers = useTimers({
     breakIntervalMin: store.state.goals.breakIntervalMin,
+    initialActiveBreakSec: MICROBREAK_ROUTINES[0].durationSec,
     soundEnabled: store.state.soundEnabled,
     onEyeRestCompleted: store.incrementEyeBreak,
   });
+
+  const scrollToTopImmediate = useCallback(() => {
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    if (mainRef.current) {
+      mainRef.current.scrollTo(0, 0);
+    }
+  }, []);
+
+  // Synchronizuj nieprawidłowy/pusty hash na starcie i nasłuchuj hashchange (Wstecz/Dalej)
+  useEffect(() => {
+    const initialTab = getTabFromHash(window.location.hash);
+    if (window.location.hash !== `#${initialTab}`) {
+      window.history.replaceState(null, "", `#${initialTab}`);
+    }
+
+    function handleHashChange() {
+      const nextTab = getTabFromHash(window.location.hash);
+      setActiveTab(nextTab);
+      setMobileSheetOpen(false);
+    }
+
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  // Przewiń zawsze na samą górę przy każdej zmianie ekranu
+  useEffect(() => {
+    scrollToTopImmediate();
+  }, [activeTab, scrollToTopImmediate]);
 
   useEffect(() => {
     let active = true;
@@ -80,9 +125,14 @@ export default function App() {
   }, []);
 
   function navigateTo(tab: NavTab) {
-    setActiveTab(tab);
+    const targetHash = `#${tab}`;
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    } else {
+      setActiveTab(tab);
+      scrollToTopImmediate();
+    }
     setMobileSheetOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   const currentNav =
@@ -177,8 +227,8 @@ export default function App() {
 
       {/* Główny obszar (Nagłówek + Treść) */}
       <div className="flex-1 flex flex-col lg:pl-[256px] min-w-0">
-        {/* Nagłówek (z dokładnym tytułem aplikacji) */}
-        <header className="sticky top-0 z-20 h-14 lg:h-16 bg-white/95 backdrop-blur-md border-b border-[#E3E7E5] px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
+        {/* Nagłówek (z dokładnym tytułem aplikacji — pełne nieprzezroczyste tło) */}
+        <header className="sticky top-0 z-30 h-14 lg:h-16 bg-white border-b border-[#DCE3E0] shadow-[0_1px_3px_rgba(23,33,30,0.06)] px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <h1 className="font-display text-base sm:text-lg font-bold tracking-tight text-[#17211E] truncate">
               Mateusz: Ruch w Home Office
@@ -216,7 +266,10 @@ export default function App() {
         </header>
 
         {/* Główna zawartość ekranu */}
-        <main className="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-24 lg:pb-12">
+        <main
+          ref={mainRef}
+          className="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-24 lg:pb-12 min-w-0"
+        >
           {activeTab === "dzis" && (
             <TodayView
               today={store.today}
@@ -332,6 +385,7 @@ export default function App() {
               streak={store.streak}
               latestWeight={store.latestWeight}
               coachOnline={coachOnline}
+              onCoachModeChange={setCoachOnline}
               onAppendMessage={store.appendChatMessage}
               onClearChat={store.clearChat}
               onNavigate={navigateTo}
@@ -340,10 +394,10 @@ export default function App() {
         </main>
       </div>
 
-      {/* Dolny pasek nawigacji na telefonie (4 główne ikony + arkusz Więcej) */}
+      {/* Dolny pasek nawigacji na telefonie (pełne nieprzezroczyste tło + cień) */}
       <nav
         aria-label="Dolna nawigacja mobilna"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 h-16 bg-white/95 backdrop-blur-md border-t border-[#E3E7E5] grid grid-cols-4"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-white border-t border-[#DCE3E0] shadow-[0_-2px_8px_rgba(23,33,30,0.06)] grid grid-cols-4"
       >
         {(
           [

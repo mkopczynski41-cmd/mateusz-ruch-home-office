@@ -248,7 +248,7 @@ export function generateOfflineMealPlan(options: {
   return {
     title: `Jadłospis ${scope === "week" ? "tygodniowy" : "na dzień"} · ok. ${calories} kcal (${prefLabelMap[preference] ?? preference})`,
     summary:
-      "Wygenerowano z wbudowanej bazy offline pod pracę przy biurku i zdrową redukcję wagi. Proste składniki, wysoka sytość i krótki czas w kuchni.",
+      "Wygenerowano w trybie podstawowym pod pracę przy biurku i zdrową redukcję wagi. Proste składniki, wysoka sytość i krótki czas w kuchni.",
     targetKcal: calories,
     generatedAt: new Date().toLocaleTimeString("pl-PL", {
       hour: "2-digit",

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
+  BookOpen,
   Loader2,
   Send,
+  Sparkles,
   Trash2,
-  Wifi,
-  WifiOff,
 } from "lucide-react";
 import type { ChatMessage, DailyLog, NavTab, UserGoals, WeightEntry } from "../types";
 import { WEEKLY_WORKOUT_PLAN, getPolishDayIndex } from "../data/wellnessData";
@@ -18,6 +18,7 @@ interface AiCoachViewProps {
   streak: number;
   latestWeight: WeightEntry | null;
   coachOnline: boolean | null;
+  onCoachModeChange: (online: boolean) => void;
   onAppendMessage: (msg: ChatMessage) => void;
   onClearChat: () => void;
   onNavigate: (tab: NavTab) => void;
@@ -40,6 +41,7 @@ export function AiCoachView({
   streak,
   latestWeight,
   coachOnline,
+  onCoachModeChange,
   onAppendMessage,
   onClearChat,
   onNavigate,
@@ -93,6 +95,9 @@ export function AiCoachView({
       if (result.notice) {
         setLastNotice(result.notice);
       }
+
+      // Zsynchronizuj rzeczywisty tryb pracy na podstawie faktycznej odpowiedzi
+      onCoachModeChange(result.source === "online");
 
       onAppendMessage({
         id: `a-${Date.now()}`,
@@ -151,32 +156,32 @@ export function AiCoachView({
         </div>
       </section>
 
-      {/* Czytelny pasek informacyjny o trybie Gemini API / Trybie Offline */}
-      <section
-        className={`rounded-2xl p-4 border flex items-start gap-3 text-sm ${
-          coachOnline === true
-            ? "bg-[#EEF6F2] border-[#C6E0D3] text-[#173A2C]"
-            : "bg-[#FBF7EE] border-[#E7DAC0] text-[#4E3B16]"
-        }`}
-      >
-        {coachOnline === true ? (
-          <Wifi className="w-5 h-5 text-[#1E6B52] shrink-0 mt-0.5" aria-hidden="true" />
-        ) : (
-          <WifiOff className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" aria-hidden="true" />
-        )}
-        <div className="space-y-0.5">
-          <p className="font-semibold">
-            {coachOnline === true
-              ? "Tryb online aktywny (Gemini API)"
-              : "Tryb offline — wbudowana baza Trenera"}
-          </p>
-          <p className="text-xs sm:text-sm opacity-90 leading-relaxed">
-            {coachOnline === true
-              ? "Trener korzysta z modelu Gemini po stronie serwera. Jeśli wystąpi chwilowy problem z połączeniem, automatycznie przełączy się na wbudowane odpowiedzi offline."
-              : "Brak skonfigurowanej zmiennej środowiskowej GEMINI_API_KEY po stronie serwera. Wszystkie funkcje aplikacji działają w pełni lokalnie — otrzymujesz gotowe, dopasowane odpowiedzi offline, porady i przykładowe jadłospisy."}
-          </p>
-        </div>
-      </section>
+      {/* Jeden spójny, prawdziwy stan trybu pracy Trenera */}
+      {coachOnline !== null && (
+        <section className="rounded-2xl p-4 border bg-[#EEF3F0] border-[#DCE5DF] text-[#17211E] flex items-start gap-3 text-sm">
+          {coachOnline ? (
+            <Sparkles
+              className="w-5 h-5 text-[#1E6B52] shrink-0 mt-0.5"
+              aria-hidden="true"
+            />
+          ) : (
+            <BookOpen
+              className="w-5 h-5 text-[#1E6B52] shrink-0 mt-0.5"
+              aria-hidden="true"
+            />
+          )}
+          <div className="space-y-0.5">
+            <p className="font-semibold text-[#17211E]">
+              {coachOnline ? "Tryb rozszerzony AI aktywny" : "Tryb podstawowy"}
+            </p>
+            <p className="text-xs sm:text-sm text-[#4C5B56] leading-relaxed">
+              {coachOnline
+                ? "Trener przygotowuje indywidualne odpowiedzi na podstawie Twoich dzisiejszych danych i pytań."
+                : "Korzystasz z wbudowanej bazy porad, gotowych odpowiedzi trenera i prostych jadłospisów. Wszystkie funkcje działają od razu i dopasowują się do Twojego dzisiejszego postępu."}
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* Szybkie tematy */}
       <section className="space-y-2.5">
@@ -211,11 +216,7 @@ export function AiCoachView({
                 <div className="text-[11px] text-[#6C7B76] mb-1 px-1">
                   {isUser
                     ? `Mateusz · ${msg.timestamp}`
-                    : `Trener · ${msg.timestamp} · ${
-                        msg.source === "online"
-                          ? "Gemini API"
-                          : "Tryb offline"
-                      }`}
+                    : `Trener · ${msg.timestamp}`}
                 </div>
                 <div
                   className={`max-w-[90%] sm:max-w-[78%] rounded-2xl px-4 py-3.5 text-sm leading-relaxed whitespace-pre-wrap ${
