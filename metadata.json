@@ -1,0 +1,8 @@
+{
+  "name": "Mateusz: Ruch w Home Office",
+  "description": "Spokojny codzienny asystent ruchu, przerw, ćwiczeń bez sprzętu, dbania o plecy, oczy oraz prostego odżywiania dla pracy zdalnej przy biurku.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
